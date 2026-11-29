@@ -1,0 +1,30 @@
+# Secrets and runtime data
+.env
+.env.*
+*.pem
+*.p8
+*.p12
+*.key
+*dbconfig.php
+data/
+uploads/
+logs/
+sessions/
+
+# JavaScript and native build output
+node_modules/
+.expo/
+android/.gradle/
+android/build/
+android/app/build/
+ios/Pods/
+ios/build/
+*.apk
+*.ipa
+*.aab
+*.xcarchive/
+
+# Local/editor files
+.DS_Store
+*.log
+*.swp

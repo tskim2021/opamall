@@ -1,0 +1,298 @@
+<?php
+include_once('./_common.php');
+
+if (G5_IS_MOBILE) {
+    include_once(G5_THEME_MSHOP_PATH.'/index.php');
+    return;
+}
+
+define("_INDEX_", TRUE);
+
+//echo "<BR>";
+//echo G5_THEME_SHOP_PATH.'/shop.head.php';
+
+
+include_once(G5_THEME_SHOP_PATH.'/shop.head.php');
+?>
+<style>
+.imgFit > p > img { max-width:100% }
+</style>
+
+<div class="page-loader">
+    <div class="logo-loader">
+        <?php if (file_exists($top_logo) && !is_dir($top_logo)) { ?>
+            <img src="<?php echo $logo_src['top']; ?>" alt="<?php echo $config['cf_title']; ?>">
+        <?php } else { ?>
+            <!--<img src="<?php echo EYOOM_THEME_URL; ?>/image/site_logo.svg" alt="<?php echo $config['cf_title']; ?>">-->
+            <img src="<?php echo G5_THEME_IMG_URL; ?>/shop_logo.png" alt="<?php echo $config['cf_title']; ?>">
+        <?php } ?>
+    </div>
+</div>
+<script>
+    $(window).on('load', function() {
+        $('.page-loader').fadeOut(800);
+    });
+</script>
+
+<section class="section section-1">
+    <div class="main-slider">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="item item-1">
+                    <div class="item-image">
+                        <img src="<?php echo G5_THEME_URL ?>/img/main/52.jpg" class="lt-desktop img-responsive visible-xs"> <!-- PC 이미지 -->
+                        <img src="<?php echo G5_THEME_URL ?>/img/main/52.jpg" class="lt-mobile img-responsive visible-xs"> <!-- MO 이미지 -->
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="item item-2">
+                    <div class="item-image">
+                        <img src="<?php echo G5_THEME_URL ?>/img/main/53.jpg" class="lt-desktop img-responsive visible-xs"> <!-- PC 이미지 -->
+                        <img src="<?php echo G5_THEME_URL ?>/img/main/53.jpg" class="lt-mobile img-responsive visible-xs"> <!-- MO 이미지 -->
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="item item-3">
+                    <div class="item-image">
+                        <img src="<?php echo G5_THEME_URL ?>/img/main/54.jpg" class="lt-desktop img-responsive visible-xs"> <!-- PC 이미지 -->
+                        <img src="<?php echo G5_THEME_URL ?>/img/main/54.jpg" class="lt-mobile img-responsive visible-xs"> <!-- MO 이미지 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<button class="swiper-main-prev swiper-arrow">Previous</button>
+        <button class="swiper-main-next swiper-arrow">Next</button>-->
+    </div>
+    <script>
+    //<![CDATA[
+    var swiper = new Swiper('.main-slider', {
+        slidesPerView: 'auto',
+        centeredSlides: true,
+        loop: true,
+        loopedSlides: 2,
+        spaceBetween: 0,
+        navigation: {
+            nextEl: '.swiper-main-next',
+            prevEl: '.swiper-main-prev',
+        },
+        pagination: false,
+        speed : 600,
+        autoplay : {
+            delay : 3000,
+            disableOnInteraction : false,
+        },
+    })
+    //]]>
+    </script>
+</section>
+
+<section class="section section-m-tb">
+    <div class="container">
+
+        <?php if($default['de_type1_list_use']) { ?>
+            <div class="main-heading">
+                <h2>
+                    <strong class="en-font">MEGAHIT GOODS</strong>
+                    <small>メガヒット商品</small>
+                </h2>
+            </div>
+
+            <?php
+                $list = new item_list();
+                $list->set_type(1);
+                $list->set_view('it_img', true);
+                $list->set_view('it_id', false);
+                $list->set_view('it_name', true);
+                $list->set_view('it_basic', true);
+                $list->set_view('it_cust_price', true);
+                $list->set_view('it_price', true);
+                $list->set_view('it_icon', true);
+                $list->set_view('sns', true);
+                echo $list->run();
+            ?>
+
+        <?php } ?>
+        <div class="btn-more en-font m-t-30 text-center"><a href="<?php echo shop_type_url(1); ?>">More view</a></div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-inner section-p-tb section-bgc-gray">
+        <div class="container">
+            <?php if($default['de_type2_list_use']) { ?>
+                <div class="main-heading">
+                    <h2><strong class="en-font">RECOMMEND GOODS</strong><small>おすすめの商品</small></h2>
+                </div>
+                <?php
+                $list = new item_list();
+                $list->set_type(2);
+                $list->set_view('it_img', true);
+                $list->set_view('it_id', false);
+                $list->set_view('it_name', true);
+                $list->set_view('it_basic', true);
+                $list->set_view('it_cust_price', true);
+                $list->set_view('it_price', true);
+                $list->set_view('it_icon', true);
+                $list->set_view('sns', true);
+                echo $list->run();
+                ?>
+            <?php } ?>
+            <div class="btn-more en-font m-t-30 text-center"><a href="<?php echo shop_type_url(2); ?>">More view</a></div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-p-tb">
+    <div class="container">
+        <?php if($default['de_type3_list_use']) { ?>
+            <div class="main-heading">
+                <h2><strong class="en-font">BEST COLLECTION</strong></h2>
+            </div>
+            <div class="nav-slider">
+                <ul class="nav-tabs swiper-wrapper">
+                    <?php
+                    $sql="select * from g5_shop_category order by ca_order";
+                    $result=sql_query($sql);
+                    for($k=0;$row=sql_fetch_array($result);$k++){
+                    ?>
+                    <li class="swiper-slide"><a href="javascript:setView('<?php echo $row['ca_id'];?>')" id="tab10" class="tabs active cursor-pointer"><?php echo $row['ca_name'];?></a></li>
+                    <?php } ?>
+    <!--                 <li><a href="javascript:setView(20)" id="tab20" class="tabs cursor-pointer">脱毛髪</a></li> -->
+    <!--                 <li><a href="javascript:setView(30)" id="tab30" class="tabs cursor-pointer">マンケア</a></li> -->
+    <!--                 <li><a href="javascript:setView(40)" id="tab40" class="tabs cursor-pointer">ウーマンケア</a></li> -->
+    <!--                 <li><a href="javascript:setView(50)" id="tab50" class="tabs cursor-pointer">ダイエット</a></li> -->
+    <!--                 <li><a href="javascript:setView(60)" id="tab60" class="tabs cursor-pointer">学習ケア</a></li> -->
+    <!--                 <li><a href="javascript:setView(70)" id="tab70" class="tabs cursor-pointer">抗生物質</a></li> -->
+    <!--                 <li><a href="javascript:setView(90)" id="tab90" class="tabs last">その他商品</a></li> -->
+
+                </ul>
+                <script>
+                    var ww = $(window).width();
+                    var mySwiper = undefined;
+
+                    function initSwiper() {
+
+                        if (ww < 991 && mySwiper == undefined) {
+                            mySwiper = new Swiper(".nav-slider", {
+                                slidesPerView: 'auto',
+                                spaceBetween: 0,
+                                simulateTouch: true,
+                            });
+                        } else if (ww >= 1280 && mySwiper != undefined) {
+                            mySwiper.destroy();
+                            mySwiper = undefined;
+                        }
+                    }
+
+                    initSwiper();
+
+                    $(window).on('resize', function () {
+                        ww = $(window).width();
+                        initSwiper();
+                    });
+                </script>
+            </div>
+			<div id="bestView">
+            <?php
+            $list = new item_list();
+            $list->set_category('10', 1);
+            $list->set_type(4);
+            $list->set_view('it_img', true);
+            $list->set_view('it_id', false);
+            $list->set_view('it_name', true);
+            $list->set_view('it_basic', true);
+            $list->set_view('it_cust_price', true);
+            $list->set_view('it_price', true);
+            $list->set_view('it_icon', true);
+            $list->set_view('sns', true);
+            echo $list->run();            
+			} 
+			?>
+			</div>
+        <div class="btn-more en-font m-t-30 text-center"><a href="<?php echo shop_type_url(2); ?>">More view</a></div>
+    </div>
+</section>
+
+<section class="section section-p-tb">
+    <div class="container">
+        <div class="main-heading">
+            <h2><strong class="en-font">REVIEW</strong></h2>
+        </div>
+        <div class="review-list">
+            <ul id="grid">
+				<?php
+					$sql = " select a.mb_id,a.is_name,a.is_id,a.is_time, a.is_subject, a.is_content, a.it_id, b.it_name
+							from `{$g5['g5_shop_item_use_table']}` a join `{$g5['g5_shop_item_table']}` b on (a.it_id=b.it_id)
+							where a.is_confirm = '1'
+							order by a.is_id desc
+							limit 0,10 ";
+
+				//echo $sql; 
+				$result = sql_query($sql); 
+	
+				for($i=0; $row=sql_fetch_array($result); $i++) { 
+
+					$review_href = G5_SHOP_URL.'/item.php?it_id='.$row['it_id'].'#sit_use';
+				?>
+                <li onclick="javascript:location.href='<?php echo $review_href;?>';">
+                    <div class="inner">
+                        <div class="product"><?php echo $row['it_name']; ?></div>
+                        <div class="info">
+                            <div class="rating">
+                                <i class="star on"></i>
+                                <i class="star on"></i>
+                                <i class="star on"></i>
+                                <i class="star on"></i>
+                                <i class="star on"></i>
+                            </div>
+                            <div class="date"><?php echo substr($row['is_time'],0,10);?></div>
+                        </div>
+                        <div class="user">
+                            <div class="ico"><span></span></div>
+                            <div class="con">
+                                <span class="name"><?php echo mb_substr($row['is_name'],1,1)."*".mb_substr($row['is_name'],3,1); ?></span>
+                                <span class="certified"><?php echo _t("검증됨");?></span>
+                            </div>
+                        </div>
+                        <div class="title"><?php echo get_text(cut_str($row['is_subject'], 50)); ?></div>
+                        <div class="text imgFit"><?php echo ((($row['is_content']))); ?></div>
+                    </div>
+                </li>
+				<?php } ?>
+            </ul>
+        </div>
+        <script src="<?php echo G5_URL ?>/js/masonry.pkgd.min.js"></script>
+        <script src="<?php echo G5_URL ?>/js/imagesloaded.pkgd.min.js"></script>
+        <script src="<?php echo G5_URL ?>/js/gridScrollFx.js"></script>
+        <script>
+            var $grid = $('#grid').imagesLoaded( function() {
+                $grid.masonry({
+                    itemSelector: '#grid li',
+                    fitwidth: true
+                });
+            });
+        </script>
+    </div>
+</section>
+<script>
+	function setView(ca_id)
+	{
+		$(".tabs").removeClass("active");
+
+		$("#bestView").html(""); 
+		$.post("/bbs/ajax_getbest.php",{
+			ca_id : ca_id
+		},function(data,status){
+			//alert(ca_id);
+			$("#bestView").html(data); 
+			$("#tab"+ca_id).addClass("active");
+		});
+	}
+
+</script>
+<?php
+include_once(G5_THEME_SHOP_PATH.'/shop.tail.php');
+?>

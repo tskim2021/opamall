@@ -1,0 +1,91 @@
+<?php
+if (!defined('_GNUBOARD_')) exit; // 개별 페이지 접근 불가
+
+if (G5_IS_MOBILE) {
+    include_once(G5_THEME_MOBILE_PATH.'/tail.php');
+    return;
+}
+?>
+
+    </div>
+    <div id="aside">
+        <?php echo outlogin('theme_basic_hook'); // 외부 로그인, 테마의 스킨을 사용하려면 스킨을 theme/basic 과 같이 지정 ?>
+        <?php echo poll('theme_basic_hook'); // 설문조사, 테마의 스킨을 사용하려면 스킨을 theme/basic 과 같이 지정 ?>
+    </div>
+</div>
+
+</div>
+<!-- } 콘텐츠 끝 -->
+
+<hr>
+
+<!-- 하단 시작 { -->
+<div id="ft">
+
+    <div id="ft_wr">
+        <div id="ft_link" class="ft_cnt">
+            <a href="<?php echo get_pretty_url('content', 'company'); ?>"><?php echo _t('회사소개'); ?></a>
+            <a href="<?php echo get_pretty_url('content', 'privacy'); ?>"><?php echo _t('개인정보처리방침'); ?></a>
+            <a href="<?php echo get_pretty_url('content', 'provision'); ?>"><?php echo _t('서비스이용약관'); ?></a>
+            <a href="<?php echo get_device_change_url(); ?>"><?php echo _t('모바일 버전으로 보기'); ?></a>
+        </div>
+        <div id="ft_company" class="ft_cnt">
+        	<h2><?php echo _t('사이트 정보'); ?></h2>
+	        <p class="ft_info">
+	        	<?php echo _t('회사명').' : '._t('회사명').' / '._t('대표').' : '._t('대표자명'); ?><br>
+				<?php echo _t('주소').'  : '._t('OO도 OO시 OO구 OO동 123-45'); ?><br>
+				<?php echo _t('사업자 등록번호').'  : '._t('123-45-67890'); ?><br>
+				<?php echo _t('전화').' :  '._t('02-123-4567').'  '._t('팩스').'  : '._t('02-123-4568'); ?><br>
+				<?php echo _t('통신판매업신고번호').' :  '._t('제 OO구 - 123호'); ?><br>
+				<?php echo _t('개인정보관리책임자').' :  '._t('정보책임자명'); ?><br>
+			</p>
+	    </div>
+        <?php
+        //공지사항
+        // 이 함수가 바로 최신글을 추출하는 역할을 합니다.
+        // 사용방법 : latest(스킨, 게시판아이디, 출력라인, 글자수);
+        // 테마의 스킨을 사용하려면 theme/basic 과 같이 지정
+        echo latest('theme_notice_hook', 'notice', 4, 13);
+        ?>
+        
+		<?php echo visit('theme_basic_hook'); // 접속자집계, 테마의 스킨을 사용하려면 스킨을 theme/basic 과 같이 지정 ?>
+	</div>      
+        <!-- <div id="ft_catch"><img src="<?php echo G5_THEME_IMG_URL; ?>/ft_logo.png" alt="<?php echo G5_VERSION ?>"></div> -->
+        <div id="ft_copy">Copyright &copy; <b><?php echo _t('소유하신 도메인.'); ?></b> All rights reserved.</div>
+    
+    
+    <button type="button" id="top_btn">
+    	<i class="fa fa-arrow-up" aria-hidden="true"></i><span class="sound_only"><?php echo _t('상단으로'); ?></span>
+    </button>
+    <script>
+    $(function() {
+        $("#top_btn").on("click", function() {
+            $("html, body").animate({scrollTop:0}, '500');
+            return false;
+        });
+    });
+    </script>
+</div>
+
+<?php
+if(G5_DEVICE_BUTTON_DISPLAY && !G5_IS_MOBILE) { ?>
+<?php
+}
+
+if ($config['cf_analytics']) {
+    echo $config['cf_analytics'];
+}
+?>
+
+<!-- } 하단 끝 -->
+
+<script>
+$(function() {
+    // 폰트 리사이즈 쿠키있으면 실행
+    font_resize("container", get_cookie("ck_font_resize_rmv_class"), get_cookie("ck_font_resize_add_class"));
+});
+</script>
+
+<?php
+include_once(G5_THEME_PATH."/tail.sub.php");
+?>

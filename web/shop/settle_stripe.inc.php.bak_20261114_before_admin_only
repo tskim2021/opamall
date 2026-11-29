@@ -1,0 +1,25 @@
+<?php
+if (!defined('_GNUBOARD_')) exit; // 개별 페이지 접근 불가
+
+/*
+ * Use the Stripe settings saved in the current OPAMALL admin page.
+ * The legacy g5_shop_default values belong to the old Stripe account and
+ * must not override the active COCO/live configuration.
+ */
+$stripe_admin = sql_fetch("SELECT publicKey, secretKey
+                           FROM paymentSettings
+                           WHERE provider = 'stripe'
+                             AND isActive = 1
+                             AND mode = 'live'
+                           LIMIT 1");
+
+$stripe = array(
+  'secret_key'      => !empty($stripe_admin['secretKey']) ? $stripe_admin['secretKey'] : $default['de_stripe_skey'],
+  'publishable_key' => !empty($stripe_admin['publicKey']) ? $stripe_admin['publicKey'] : $default['de_stripe_pkey']
+);
+
+$stripe_logo_image = '';
+$logo_img = G5_DATA_PATH.'/common/stripe_logo_img';
+if (file_exists($logo_img))
+    $stripe_logo_image = G5_DATA_URL.'/common/stripe_logo_img';
+?>

@@ -1,0 +1,15 @@
+# 모든 봇 공통
+User-agent: *
+Disallow: /adm/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /bbs/
+Disallow: /shop/cart.php
+Disallow: /shop/order
+Disallow: /shop/wishlist.php
+Disallow: /shop/compare
+Disallow: /shop/search.php
+Allow: /
+
+# 사이트맵 위치
+Sitemap: https://opamall.net/sitemap.xml

@@ -1,0 +1,8 @@
+[Unit]
+Description=OPAmall administrator push delivery
+After=network-online.target mariadb.service
+
+[Service]
+Type=oneshot
+User=www-data
+ExecStart=/usr/bin/php /opt/opamall-admin-push/push-worker.php
