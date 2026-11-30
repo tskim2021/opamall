@@ -59,7 +59,8 @@ python3 deploy_verified.py /root/opamall-november-restore-candidate
 
 - `/root/opamall-admin-src/package.json` 및 운영 API의 `package.json`에 `prebuild` 차단기를 설치합니다. 기존 잘못된 소스의 `npm run build`는 Vite 실행 전에 실패합니다.
 - 승인 manifest는 별도 SHA256으로 잠갔고 누락/변경/추가 파일을 모두 거부합니다. 9월본도 실제로 검사하여 거부되는지 확인합니다.
-- GitHub Actions는 검사 테스트 및 로그인 컴포넌트의 재빌드 일치를 확인합니다. 운영 자동 배포는 연결하지 않습니다.
+- 로컬 pre-push 훅은 검사 테스트와 로그인 컴포넌트의 재빌드 일치를 확인합니다. 이 작업용 checkout에 설치했습니다. 다른 checkout에서는 저장소 루트에서 `git config core.hooksPath .githooks`를 실행하고 이 폴더에서 `npm ci`를 먼저 실행해야 합니다.
+- GitHub Actions 자동검사는 **아직 등록되지 않았습니다**. Git 인증에는 workflow 쓰기 권한이 없고 연결된 GitHub 앱도 403으로 거부했습니다. `ci-workflow.example.yml`을 템플릿으로 보관했습니다. 권한이 확보되면 `.github/workflows/admin-release-check.yml`에 등록할 수 있습니다. 운영 자동 배포는 없습니다.
 - 이 장치는 npm 빌드 및 제공한 검증 배포 경로에 적용됩니다. root 권한으로 직접 파일을 복사하거나 `npm --ignore-scripts`, Vite 직접 실행 등으로 우회하는 작업까지 막는 접근통제는 아닙니다.
 
 ## 향후 전체 소스 수정 배포 순서
