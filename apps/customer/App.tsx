@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
+  AppState,
   BackHandler,
   FlatList,
   Image,
@@ -21,21 +22,10 @@ import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { WebView } from "react-native-webview";
 
-type Product = {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  category: string;
-  soldOut: boolean;
-  inquiry: boolean;
-  rating: number;
-  reviews: number;
-};
-type Category = { id: string; name: string };
+import { type Product, type Category, type Catalog, SITE, BRIDGE, LOGIN, LOGOUT, readCatalogMessage } from "./src/catalog";
+import { SampleArt } from "./src/SampleArt";
+import { SampleCart, type SampleBag } from "./src/SampleCart";
 type Tab = "home" | "catalog" | "saved" | "cart" | "account";
-const SITE = "https://opamall.net";
 const BLUE = "#1664EA",
   INK = "#142A48",
   MUTED = "#728197";
@@ -69,29 +59,45 @@ function AppContent() {
     [webBack, setWebBack] = useState(false);
   const [webHost, setWebHost] = useState('opamall.net');
   const webRef = React.useRef<WebView>(null);
-  const load = async () => {
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [request, setRequest] = useState(1);
+  const [bag, setBag] = useState<SampleBag>({});
+  const scope = React.useRef("");
+  const sample = catalog?.mode === "sample";
+  const load = () => {
     setLoading(true);
     setError("");
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 30000);
-    try {
-      const r = await fetch(`${SITE}/native-app/catalog.php`, {
-        signal: controller.signal,
-      });
-      if (!r.ok) throw Error();
-      const d = await r.json();
-      if (!Array.isArray(d.products) || !Array.isArray(d.categories))
-        throw Error();
-      setProducts(d.products);
-      setCategories(d.categories);
-    } catch (cause) {
-      console.warn("OPAmall catalog:", cause instanceof Error ? cause.message : "request failed");
-      setError("商品を読み込めませんでした。通信環境をご確認ください。");
-    } finally {
-      clearTimeout(timer);
-      setLoading(false);
-    }
+    setProducts([]);
+    setCategories([]);
+    setCatalog(null);
+    setProduct(null);
+    setRequest(n => n + 1);
   };
+  const acceptCatalog = (next: Catalog) => {
+    if (scope.current !== next.scope) {
+      setBag({}); setQuery(""); setCategory(""); setProduct(null);
+      scope.current = next.scope;
+    }
+    setCatalog(next); setProducts(next.products); setCategories(next.categories);
+    setLoading(false); setError("");
+  };
+  const closeWeb = () => { setWeb(null); load(); };
+  const changeBag = (id: string, delta: number) => {
+    if (!sample || !products.some(p => p.id === id && p.sample)) return;
+    setBag(old => ({ ...old, [id]: Math.max(0, Math.min(99, (old[id] || 0) + delta)) }));
+  };
+  useEffect(() => {
+    if (!loading) return;
+    const timer = setTimeout(() => {
+      setError("商品を読み込めませんでした。通信環境をご確認ください。");
+      setLoading(false);
+    }, 30000);
+    return () => clearTimeout(timer);
+  }, [request, loading]);
+  useEffect(() => {
+    const listener = AppState.addEventListener("change", state => { if (state === "active") load(); });
+    return () => listener.remove();
+  }, []);
   useEffect(() => {
     load();
     AsyncStorage.getItem("opamall.saved.v1")
@@ -124,7 +130,7 @@ function AppContent() {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (web) {
         if (webBack) webRef.current?.goBack();
-        else setWeb(null);
+        else closeWeb();
         return true;
       }
       if (product) {
@@ -152,7 +158,7 @@ function AppContent() {
     return list;
   }, [products, query, category, sort, tab, saved]);
   const roots = categories.filter((c) => c.id.length === 2);
-  const featured = roots.length
+  const featured = sample ? products : roots.length
     ? roots
         .flatMap((c) =>
           products
@@ -188,7 +194,7 @@ function AppContent() {
       style={s.card}
     >
       <View style={s.imageBox}>
-        {p.image ? (
+        {p.sample ? <SampleArt product={p} /> : p.image ? (
           <Image
             source={{ uri: p.image }}
             style={s.productImage}
@@ -224,7 +230,7 @@ function AppContent() {
       <Text numberOfLines={2} style={s.productName}>
         {p.name}
       </Text>
-      <Text style={s.price}>{p.inquiry ? "お問い合わせ" : money(p.price)}</Text>
+      <Text style={s.price}>{p.sample ? "参考価格 " : ""}{p.inquiry ? "お問い合わせ" : money(p.price)}</Text>
       {p.reviews > 0 && (
         <Text style={s.rating}>
           ★ {p.rating.toFixed(1)} <Text style={s.caption}>({p.reviews})</Text>
@@ -274,6 +280,16 @@ function AppContent() {
       )}
     </View>
   );
+  const sampleNotice = (
+    <View style={s.note}>
+      <Icon name="flask-outline" color={BLUE} size={22} />
+      <View style={{ flex: 1 }}>
+        <Text style={[s.noteText, { fontWeight: "700" }]}>コスメサンプル · 10アイテム</Text>
+        <Text style={s.noteText}>体験用の商品です。購入・決済・発送は行われません。通常会員はログイン後、会員向け商品を表示します。</Text>
+        {!catalog?.authenticated && <Pressable onPress={() => open(LOGIN, "ログイン")} style={{ paddingVertical: 10 }}><Text style={{ color: BLUE, fontWeight: "700" }}>ログインして続ける →</Text></Pressable>}
+      </View>
+    </View>
+  );
   const homeHeader = (
     <>
       <View style={s.brandRow}>
@@ -293,6 +309,7 @@ function AppContent() {
         </Pressable>
       </View>
       {search}
+      {sample && sampleNotice}
       {!query && (
         <>
           <View style={s.hero}>
@@ -300,7 +317,7 @@ function AppContent() {
             <Text style={s.eyebrow}>THE DAILY EDIT</Text>
             <Text style={s.heroTitle}>自分をいたわる、{"\n"}新しい習慣。</Text>
             <Text style={s.heroCaption}>
-              美容と健康のアイテムを、{"\n"}あなたのペースで。
+              {sample ? "コスメのお買い物を、\nサンプルで体験。" : "美容と健康のアイテムを、\nあなたのペースで。"}
             </Text>
             <Pressable onPress={() => go("catalog")} style={s.heroButton}>
               <Text style={s.heroButtonText}>商品を見つける</Text>
@@ -415,6 +432,16 @@ function AppContent() {
   return (
     <SafeAreaView style={s.safe} edges={["top", "left", "right"]}>
       <StatusBar style="dark" />
+      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}>
+        <WebView key={request} source={{ uri: `${BRIDGE}?request=${request}` }} sharedCookiesEnabled
+          onMessage={event => {
+            const next = readCatalogMessage(event.nativeEvent.url, event.nativeEvent.data, String(request));
+            if (next) acceptCatalog(next);
+          }}
+          onError={() => { setLoading(false); setError("商品を読み込めませんでした。再読み込みしてください。"); }}
+          onShouldStartLoadWithRequest={event => event.url.startsWith(BRIDGE + "?") || event.url === "about:blank"}
+        />
+      </View>
       {(tab === "home" || tab === "catalog" || tab === "saved") && (
         <FlatList
           key={tab}
@@ -446,6 +473,7 @@ function AppContent() {
                   </Text>
                 </View>
                 {search}
+                {sample && sampleNotice}
                 {tab === "catalog" && chips}
                 <View style={s.resultRow}>
                   <Text style={s.caption}>{visible.length} 点の商品</Text>
@@ -473,7 +501,11 @@ function AppContent() {
           }
         />
       )}
-      {tab === "cart" && (
+      {tab === "cart" && !catalog && empty}
+      {tab === "cart" && sample && (
+        <ScrollView contentContainerStyle={s.account}><SampleCart products={products} bag={bag} change={changeBag} login={() => open(catalog?.authenticated ? LOGOUT : LOGIN, catalog?.authenticated ? "ログアウト" : "ログイン")} /></ScrollView>
+      )}
+      {tab === "cart" && catalog?.mode === "standard" && (
         <ScrollView contentContainerStyle={s.account}>
           <Text style={s.eyebrowBlue}>YOUR SHOPPING BAG</Text>
           <Text style={s.title}>ショッピングカート</Text>
@@ -516,8 +548,7 @@ function AppContent() {
               style={s.button}
               onPress={() =>
                 open(
-                  "/bbs/login.php?url=" +
-                    encodeURIComponent(SITE + "/shop/mypage.php"),
+                  catalog?.authenticated && !sample ? "/shop/mypage.php" : LOGIN,
                   "ログイン",
                 )
               }
@@ -525,6 +556,10 @@ function AppContent() {
               <Text style={s.buttonText}>ログイン / マイページ</Text>
             </Pressable>
           </View>
+          {sample && sampleNotice}
+          {catalog?.authenticated && <Pressable style={s.menuRow} onPress={() => open(LOGOUT, "ログアウト")}>
+            <Icon name="log-out-outline" color={BLUE} /><Text style={s.menuLabel}>ログアウト / アカウント切替</Text>
+          </Pressable>}
           {(
             [
               {
@@ -557,7 +592,7 @@ function AppContent() {
             <Pressable
               key={row.label}
               style={s.menuRow}
-              onPress={() => open(row.url, row.label)}
+              onPress={() => sample && row.url === "/shop/orderinquiry.php" ? go("cart") : open(row.url, row.label)}
             >
               <Icon name={row.icon} color={BLUE} />
               <Text style={s.menuLabel}>{row.label}</Text>
@@ -634,7 +669,7 @@ function AppContent() {
         animationType="slide"
         onRequestClose={() => {
           if (web && webBack) webRef.current?.goBack();
-          else { setWeb(null); setProduct(null); }
+          else { if (web) closeWeb(); setProduct(null); }
         }}
       >
         {product && (
@@ -661,7 +696,7 @@ function AppContent() {
             </View>
             <ScrollView contentContainerStyle={s.detail}>
               <View style={s.detailImage}>
-                {product.image ? (
+                {product.sample ? <SampleArt product={product} large /> : product.image ? (
                   <Image
                     source={{ uri: product.image }}
                     style={{ width: "85%", height: "85%" }}
@@ -677,7 +712,7 @@ function AppContent() {
               </Text>
               <Text style={s.detailName}>{product.name}</Text>
               <Text style={s.detailPrice}>
-                {product.inquiry ? "お問い合わせ" : money(product.price)}
+                {product.sample ? "参考価格 " : ""}{product.inquiry ? "お問い合わせ" : money(product.price)}
               </Text>
               {product.soldOut && (
                 <Text style={s.emptyText}>現在、在庫切れです。</Text>
@@ -691,19 +726,19 @@ function AppContent() {
               <View style={s.note}>
                 <Icon name="information-circle-outline" color={BLUE} />
                 <Text style={s.noteText}>
-                  価格は基本価格です。オプションによる価格・在庫・注意事項を商品ページでご確認ください。
+                  {product.sample ? "サンプル商品・参考価格です。決済・注文・発送は行われません。" : "価格は基本価格です。オプションによる価格・在庫・注意事項を商品ページでご確認ください。"}
                 </Text>
               </View>
               <Pressable
                 style={s.menuRow}
                 onPress={() =>
-                  open(
+                  product.sample ? (changeBag(product.id, 1), setProduct(null), go("cart")) : open(
                     "/shop/item.php?it_id=" + encodeURIComponent(product.id),
                     "商品情報",
                   )
                 }
               >
-                <Text style={s.menuLabel}>詳しい情報・レビューを見る</Text>
+                <Text style={s.menuLabel}>{product.sample ? "サンプルカートに追加する" : "詳しい情報・レビューを見る"}</Text>
                 <Icon name="arrow-forward" color={BLUE} />
               </Pressable>
             </ScrollView>
@@ -711,14 +746,14 @@ function AppContent() {
               <Pressable
                 style={s.button}
                 onPress={() =>
-                  open(
+                  product.sample ? (changeBag(product.id, 1), setProduct(null), go("cart")) : open(
                     "/shop/item.php?it_id=" + encodeURIComponent(product.id),
                     product.name,
                   )
                 }
               >
                 <Text style={s.buttonText}>
-                  {product.soldOut
+                  {product.sample ? "サンプルカートに追加" : product.soldOut
                     ? "商品情報を確認する"
                     : "オプションを選んで購入"}
                 </Text>
@@ -733,7 +768,7 @@ function AppContent() {
               accessibilityLabel="戻る"
               style={s.round}
               onPress={() =>
-                webBack ? webRef.current?.goBack() : setWeb(null)
+                webBack ? webRef.current?.goBack() : closeWeb()
               }
             >
               <Icon name="arrow-back" />
@@ -747,7 +782,7 @@ function AppContent() {
             <Pressable
               accessibilityLabel="閉じる"
               style={s.round}
-              onPress={() => setWeb(null)}
+              onPress={closeWeb}
             >
               <Icon name="close" />
             </Pressable>
@@ -773,6 +808,9 @@ function AppContent() {
                 ref={webRef}
                 source={{ uri: web.url }}
                 sharedCookiesEnabled
+                onMessage={event => {
+                  if (readCatalogMessage(event.nativeEvent.url, event.nativeEvent.data, "login")) { closeWeb(); go("home"); }
+                }}
                 thirdPartyCookiesEnabled
                 javaScriptCanOpenWindowsAutomatically
                 setSupportMultipleWindows={false}

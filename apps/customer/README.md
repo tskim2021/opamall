@@ -1,5 +1,7 @@
 # OPAmall native
 
+2026-11-30 build 2: 비회원·데모 회원용 화장품 샘플 10개, 일반 회원 기존 상품, 서버 세션 기준 계정 전환. 배포·검증·심사 공개 사항은 [SAMPLE-CATALOG.md](SAMPLE-CATALOG.md)를 참고하세요. 아래 build 1 기록은 이전 릴리스 기록입니다.
+
 OPAmall 전용 React Native / Expo 앱. AMEYOKO의 Expo 54 기반 구조를 참고하되 독립 앱 식별자 `net.opamall.app`과 파랑 UI를 사용합니다.
 
 ## 화면

@@ -9,7 +9,7 @@
     "scheme": "opamall",
     "android": {
       "package": "net.opamall.app",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#1664EA"
@@ -23,9 +23,14 @@
     },
     "ios": {
       "bundleIdentifier": "net.opamall.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "supportsTablet": false,
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
-    }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }

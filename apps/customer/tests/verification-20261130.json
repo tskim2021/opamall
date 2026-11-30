@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-30",
+  "app": "net.opamall.app",
+  "version": "1.0.0",
+  "build": 2,
+  "source_sha256": "3542fac6b7b451837959138939e105d4486a6e0b43b7e55d9cf1f74368ea5e31",
+  "server": {
+    "guest": {
+      "mode": "sample",
+      "authenticated": false,
+      "product_count": 10,
+      "categories": 3
+    },
+    "test1_login": {
+      "mode": "sample",
+      "authenticated": true,
+      "product_count": 10,
+      "categories": 3
+    },
+    "logout": {
+      "mode": "sample",
+      "authenticated": false,
+      "product_count": 10,
+      "categories": 3
+    },
+    "client_identity_override_rejected": true,
+    "cache_control": "private, no-store, max-age=0",
+    "real_orders_created": 0,
+    "normal_member": {
+      "mode": "standard",
+      "authenticated": true,
+      "product_count": 687,
+      "categories": 12,
+      "exact_catalog_data_match": true
+    },
+    "normal_member_logout_to_samples": true,
+    "temporary_normal_member_removed": true
+  },
+  "native_ios_simulator": {
+    "guest_ten_samples": true,
+    "product_detail": true,
+    "favorite_saved_and_displayed": true,
+    "sample_cart_add": true,
+    "quantity_2_total_2800": true,
+    "search_shampoo_one_result": true,
+    "hair_category_two_results": true,
+    "login_page_renders": true,
+    "fresh_login_completed_in_app": false,
+    "login_verification_limitation": "Simulator WebView fields absent from accessibility tree; coordinate input returned noWindowsAvailable. HTTP login/logout and catalog isolation verified separately."
+  },
+  "builds": {
+    "typecheck": "passed",
+    "catalog_message_tests": 4,
+    "php_policy_and_fixture_tests": "passed",
+    "ios_simulator_release": "passed",
+    "ios_signed_archive_export": "passed",
+    "android_release_including_lint": "passed",
+    "independent_dependency_lock": "passed"
+  },
+  "artifacts": {
+    "apk": {
+      "url": "https://opamall.net/data/app/OPAmall-1.0.0-build2-20261130.apk",
+      "http_status": 200,
+      "size": 60966310,
+      "sha256": "b1eabff8a27c189367d99f7753098e74868f9adcf67b942009e21bd1edafcec8",
+      "remote_matches_built_apk": true
+    },
+    "ipa_sha256": "fb05bb2b40f4776f745668a393e1762de21344c9e4767986f1c3bae5175c8592"
+  },
+  "testflight": {
+    "delivery_uuid": "3dab3464-333c-4379-b026-a3c41ac1b8bb",
+    "upload_succeeded": true,
+    "internal_group_assigned": true,
+    "processing": "VALID",
+    "build_id": "3dab3464-333c-4379-b026-a3c41ac1b8bb",
+    "version": "2",
+    "internal_group_id": "f23242bf-6ab7-4f8b-aa8a-1b9c8d12d58b",
+    "internal_group_name": "OPAmall Internal",
+    "is_internal": true,
+    "internal_state": "IN_BETA_TESTING",
+    "checked_at": "2026-11-30T09:57:26.900Z"
+  },
+  "app_store_review_submitted": false,
+  "production_admin_changed": false
+}
