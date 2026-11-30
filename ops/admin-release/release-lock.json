@@ -1,0 +1,15 @@
+{
+  "release": "opamall-admin-20261130-verified",
+  "runtime_files": 1422,
+  "manifest_sha256": "cd039a510498b96dbaeeecc27423249e3ad925890f4197360c4f2118cbd44a41",
+  "runtime_config_archive_sha256": "a1b5127d943281c5a63df213b0a069fdd9479e3f3d44ee45ba46c9140ecd80ba",
+  "full_source_matches_runtime": false,
+  "legacy_source_build_allowed": false,
+  "maintained_component": {
+    "source": "AdminLogin.jsx",
+    "source_sha256": "576061b7b33a2c4390f4bb7b19a9e0a066f3a1c107977a0a64aef0174b4a0222",
+    "runtime_asset": "public/assets/AdminLogin-opamall-20261130-eye.js",
+    "asset_sha256": "56eb597b77e97fee86a6dd22ea349e998aee54182838541220da218924ddf587",
+    "esbuild_version": "0.25.12"
+  }
+}

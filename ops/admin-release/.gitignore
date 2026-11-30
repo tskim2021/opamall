@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.tar.gz
+*.tgz
+*.sql*
+private-backup/

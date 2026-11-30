@@ -1,0 +1,34 @@
+{
+  "production_before": {
+    "ok": true,
+    "checked_files": 1422,
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "guards": [
+    {
+      "path": "/root/opamall-admin-src/package.json",
+      "exit_code": 78,
+      "blocked_before_vite": true
+    },
+    {
+      "path": "/var/www/opamall-admin/api/package.json",
+      "exit_code": 78,
+      "blocked_before_vite": true
+    }
+  ],
+  "production_after": {
+    "ok": true,
+    "checked_files": 1422,
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "september_rejected": {
+    "ok": false,
+    "changed_count": 18,
+    "missing_count": 7,
+    "extra_count": 36
+  }
+}

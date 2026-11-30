@@ -1,0 +1,11 @@
+{
+  "name": "opamall-admin-release-maintenance",
+  "version": "2026.11.30",
+  "private": true,
+  "scripts": {
+    "build:login": "esbuild AdminLogin.jsx --format=esm --jsx-factory=React.createElement --jsx-fragment=React.Fragment --target=es2020 --outfile=build/AdminLogin-opamall-20261130-eye.js",
+    "verify:login": "npm run build:login && python3 check_login_build.py",
+    "test": "python3 -m unittest discover -s tests -v"
+  },
+  "devDependencies": { "esbuild": "0.25.12" }
+}
