@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "name": "admin.orders",
+      "anonymousStatus": 401,
+      "pass": true
+    },
+    {
+      "name": "analytics.getDailyStats",
+      "anonymousStatus": 401,
+      "pass": true
+    },
+    {
+      "name": "nonAdminLoginDenied",
+      "pass": true
+    }
+  ]
+}

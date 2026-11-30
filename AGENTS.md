@@ -1,4 +1,10 @@
-# OPAmall production deployment rules
+# Current source release — 2026-11-30
+
+The maintained web administrator source is `admin-web/`. Read `ops/admin-release/SOURCE-RELEASE.md` before editing or deployment. Use its lockfile/build/QA/deployment path. Do not rebuild `/root/opamall-admin-src` or copy an older binary over production. The source build has its own `source-provenance.json` and `release-manifest.json`; source edits invalidate QA and require a new isolated verification.
+
+The previous binary-only snapshot and its tools remain recovery records below. `verify_release.py`/`deploy_verified.py` apply to that old snapshot only; routine source releases use `admin-web/scripts/verify-release.mjs` and `ops/admin-release/deploy_source.py` with matching QA evidence.
+
+# Previous recovery baseline and continuing safety rules
 
 Read `ops/admin-release/README.md` and `ops/admin-release/release-lock.json` before modifying or deploying the web administrator.
 

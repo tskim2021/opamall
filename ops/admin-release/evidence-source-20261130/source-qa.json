@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "c15d872f4759df74e665adb4cdd233af35ccba620fa92ce964adae3d6900f969",
+  "releaseManifestSha256": "ae7cc181a0230582796a6d2e9ecc490fb571d9fe19a50249eb51ebb71e6dc18e",
+  "checks": {
+    "freshLogin": true,
+    "passwordEye": true,
+    "dashboard": true,
+    "visitorFilters": true,
+    "orderSearch": true,
+    "orderDetail": true,
+    "consoleNoRuntimeErrors": true,
+    "apiDifferential": true,
+    "reproducibleBuild": true,
+    "anonymousDenied": true
+  },
+  "environment": "isolated cloned DB; no production writes",
+  "apiComparisons": 53,
+  "exactResponseMatches": 52,
+  "sqlVerifiedTieComparison": 1,
+  "readOnlyOrders": true,
+  "orderCount": 277,
+  "visitorPeriods": {
+    "today": 169,
+    "7days": 2029,
+    "30days": 5797,
+    "90days": 11828
+  },
+  "browserRuntimeErrorsAfterFinalBuild": 0,
+  "notExecuted": [
+    "real payment",
+    "refund",
+    "order status changes",
+    "outbound email",
+    "full legacy TypeScript cleanup"
+  ]
+}

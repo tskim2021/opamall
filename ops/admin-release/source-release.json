@@ -1,0 +1,14 @@
+{
+  "project": "opamall-web-admin",
+  "sourceDirectory": "admin-web",
+  "sourceSha256": "c15d872f4759df74e665adb4cdd233af35ccba620fa92ce964adae3d6900f969",
+  "full_source_matches_runtime": true,
+  "meaning": "The active entry, backend and 840 source-built files are reproduced from this source. 867 previous hashed assets are retained only for already-open browser tabs.",
+  "sourceBuiltFiles": 840,
+  "compatibilityAssets": 867,
+  "sourceOnServer": "/root/opamall-admin-releases/c15d872f4759df74",
+  "runtimeOnServer": "/var/www/opamall-admin/api/dist",
+  "backupOnServer": "/root/opamall-deploy-backups/source-release-20261130T080919Z",
+  "qa": "evidence-source-20261130/source-qa.json",
+  "githubActionsInstalled": false
+}

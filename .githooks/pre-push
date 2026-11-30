@@ -4,3 +4,8 @@ repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root/ops/admin-release"
 python3 -m unittest discover -s tests -v
 npm run verify:login
+cd "$repo_root"
+node ops/admin-release/check_source.mjs
+npm --prefix admin-web run verify:release
+python3 ops/admin-release/test_source_gate.py
+python3 ops/admin-release/test_source_deploy.py

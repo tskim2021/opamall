@@ -1,0 +1,377 @@
+{
+  "total": 53,
+  "passed": 53,
+  "checks": [
+    {
+      "name": "admin.isAdmin",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "candidateHash": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    {
+      "name": "admin.stats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "fb697ae08fd54212dfbfa505139afcfefcc90d5f09269b1e7d1bdb4581493839",
+      "candidateHash": "fb697ae08fd54212dfbfa505139afcfefcc90d5f09269b1e7d1bdb4581493839"
+    },
+    {
+      "name": "admin.badgeCounts",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "e04c7a9b59d28f6efde8a68550dd8391d8604899c18e8bbb366dcfdc50b62625",
+      "candidateHash": "e04c7a9b59d28f6efde8a68550dd8391d8604899c18e8bbb366dcfdc50b62625"
+    },
+    {
+      "name": "admin.dailyRevenueChart",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "995e493c8f1d672988b5e8bfc7056720ff0ae32e0b9c09a2ecb8e1c2cac39f60",
+      "candidateHash": "995e493c8f1d672988b5e8bfc7056720ff0ae32e0b9c09a2ecb8e1c2cac39f60"
+    },
+    {
+      "name": "admin.monthlyRevenueChart",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "998e5c6cd663e4468ee6667d93238f8561ec4299a09b0912c1d6764eda4b658c",
+      "candidateHash": "998e5c6cd663e4468ee6667d93238f8561ec4299a09b0912c1d6764eda4b658c"
+    },
+    {
+      "name": "admin.topProducts",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "ed725982253d0875ac86468225e62b3adcfa0d7473af9de654871bc91962be6d",
+      "candidateHash": "ed725982253d0875ac86468225e62b3adcfa0d7473af9de654871bc91962be6d"
+    },
+    {
+      "name": "admin.inquiries.getAll",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "c244e60a2e8ffc21fc8dc09fec0531732c451e5b5742b7b34b6ef6c41fc049ba",
+      "candidateHash": "c244e60a2e8ffc21fc8dc09fec0531732c451e5b5742b7b34b6ef6c41fc049ba"
+    },
+    {
+      "name": "membership.tiers.list",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "3191c5af711157b19d3d47681565871becb15c2d2a20a380670c64440db14535",
+      "candidateHash": "3191c5af711157b19d3d47681565871becb15c2d2a20a380670c64440db14535"
+    },
+    {
+      "name": "admin.orderTabCounts",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "824f7c85cb3a5b07fd4f2c6c1dd3f4d2b5136786bd7f2278b4fa7307738242ab",
+      "candidateHash": "824f7c85cb3a5b07fd4f2c6c1dd3f4d2b5136786bd7f2278b4fa7307738242ab"
+    },
+    {
+      "name": "admin.orderStatusCounts",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "9d9a9116cc4cbf68ddb94f633d7a29876d236f27091a44b8997d108afb37c200",
+      "candidateHash": "9d9a9116cc4cbf68ddb94f633d7a29876d236f27091a44b8997d108afb37c200"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "c3c05fd0692bbb4965e21ef22fb79a9a6b4e0ac78e0a95b006c6fa74c2c0bb2a",
+      "candidateHash": "c3c05fd0692bbb4965e21ef22fb79a9a6b4e0ac78e0a95b006c6fa74c2c0bb2a"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "0485d07e82b3c64a29d02c024ebd48e0776ea4b8cf5ea2888ef226fdadb71fb1",
+      "candidateHash": "0485d07e82b3c64a29d02c024ebd48e0776ea4b8cf5ea2888ef226fdadb71fb1"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "7dbff2a68a6d267d50531973495914ccbb19e135846a0b3fd5a34f30e195767c",
+      "candidateHash": "7dbff2a68a6d267d50531973495914ccbb19e135846a0b3fd5a34f30e195767c"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "2424a4f5ebb72c79c0070d5b3fc34a6a97e6e71b8617e6797b91c451d20b7d3d",
+      "candidateHash": "2424a4f5ebb72c79c0070d5b3fc34a6a97e6e71b8617e6797b91c451d20b7d3d"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "2424a4f5ebb72c79c0070d5b3fc34a6a97e6e71b8617e6797b91c451d20b7d3d",
+      "candidateHash": "2424a4f5ebb72c79c0070d5b3fc34a6a97e6e71b8617e6797b91c451d20b7d3d"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "7ba8f6c35df0730beb5d77c5fcb9a20a1059da86125fc19096375c8e740a16a2",
+      "candidateHash": "7ba8f6c35df0730beb5d77c5fcb9a20a1059da86125fc19096375c8e740a16a2"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "9b1fa82150d523112f49bcd2e60b9f5cf21dc9ffb775b795d91d572371145a26",
+      "candidateHash": "9b1fa82150d523112f49bcd2e60b9f5cf21dc9ffb775b795d91d572371145a26"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "a108ce72cc997d5a3241e80926b49d473a2e99599016242b8aefc29a88de8d5f",
+      "candidateHash": "a108ce72cc997d5a3241e80926b49d473a2e99599016242b8aefc29a88de8d5f"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "80455b5bdeeac36bceff84b8e43ef7c624714048129b0b6b0b776179696aa423",
+      "candidateHash": "80455b5bdeeac36bceff84b8e43ef7c624714048129b0b6b0b776179696aa423"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "7ba8f6c35df0730beb5d77c5fcb9a20a1059da86125fc19096375c8e740a16a2",
+      "candidateHash": "7ba8f6c35df0730beb5d77c5fcb9a20a1059da86125fc19096375c8e740a16a2"
+    },
+    {
+      "name": "admin.orderById",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "bd447f1e27c1a2bc9af273e1d5e50e8aecb1acce3052d084b9bd70113d2b2a95",
+      "candidateHash": "bd447f1e27c1a2bc9af273e1d5e50e8aecb1acce3052d084b9bd70113d2b2a95"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "41b737e929f64a267d986590fadf8096c44958a89862416dc745d6d155d07bea",
+      "candidateHash": "41b737e929f64a267d986590fadf8096c44958a89862416dc745d6d155d07bea"
+    },
+    {
+      "name": "admin.orderById",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "5a74b7a7025c461f824047ac348380b1f4d6cae42fcf8f2269c34e01336e0934",
+      "candidateHash": "5a74b7a7025c461f824047ac348380b1f4d6cae42fcf8f2269c34e01336e0934"
+    },
+    {
+      "name": "admin.orders",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "5315644ad37a4e1d52754abb73952ca07450846de2d449931cea0be5d8da18f4",
+      "candidateHash": "5315644ad37a4e1d52754abb73952ca07450846de2d449931cea0be5d8da18f4"
+    },
+    {
+      "name": "admin.orderById",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "f8cafc1306a2fbc5acde09e60904504f4e54c21d3a7e855f3fd2f9a56cee1bd8",
+      "candidateHash": "f8cafc1306a2fbc5acde09e60904504f4e54c21d3a7e855f3fd2f9a56cee1bd8"
+    },
+    {
+      "name": "admin.getCartGroups",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "1befbc217bb024cf4e95f9726b9678c395617bf9ec184bcbb694ba6f1af22881",
+      "candidateHash": "1befbc217bb024cf4e95f9726b9678c395617bf9ec184bcbb694ba6f1af22881"
+    },
+    {
+      "name": "admin.users",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "933412727e5924b7b4a2749f3b0568f23db6d3d8676e59a841968d8e818ec3f7",
+      "candidateHash": "933412727e5924b7b4a2749f3b0568f23db6d3d8676e59a841968d8e818ec3f7"
+    },
+    {
+      "name": "admin.categoryStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "candidateHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "admin.categoryStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "534cd713d85a0036c303937a218dcd84880e4a405c7fcf1b42c3a2dd10238085",
+      "candidateHash": "534cd713d85a0036c303937a218dcd84880e4a405c7fcf1b42c3a2dd10238085"
+    },
+    {
+      "name": "admin.categoryStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "830e8fa9ea319d80cff825c19fbcc3097e694f3107937e35186494a309e9c25c",
+      "candidateHash": "830e8fa9ea319d80cff825c19fbcc3097e694f3107937e35186494a309e9c25c"
+    },
+    {
+      "name": "admin.categoryStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "2b998edc5a82327ee750d41d80a511d88bc1abe6efd563568d008358c09ce3a2",
+      "candidateHash": "2b998edc5a82327ee750d41d80a511d88bc1abe6efd563568d008358c09ce3a2"
+    },
+    {
+      "name": "admin.cancellationStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "5b3b05819e2640a99ed57cb95869341e4e738b8d513d7636c84bd8cbcc858697",
+      "candidateHash": "5b3b05819e2640a99ed57cb95869341e4e738b8d513d7636c84bd8cbcc858697"
+    },
+    {
+      "name": "admin.cancellationStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "5b3b05819e2640a99ed57cb95869341e4e738b8d513d7636c84bd8cbcc858697",
+      "candidateHash": "5b3b05819e2640a99ed57cb95869341e4e738b8d513d7636c84bd8cbcc858697"
+    },
+    {
+      "name": "admin.cancellationStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "54639e240725384b5c184d8362daf5dd3ed18b77b0399abdc4b8fc7efe7eec44",
+      "candidateHash": "54639e240725384b5c184d8362daf5dd3ed18b77b0399abdc4b8fc7efe7eec44"
+    },
+    {
+      "name": "admin.cancellationStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "ded72aed338517614c5a8f2a7eca67a6b28c6b06a7aed07fcf30deb2be90ef1f",
+      "candidateHash": "ded72aed338517614c5a8f2a7eca67a6b28c6b06a7aed07fcf30deb2be90ef1f"
+    },
+    {
+      "name": "admin.orderStatistics",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "d1ac04f6db92f58f0b3f3bb6ac840bf090a48a7dcf76ce54305172fca3c58457",
+      "candidateHash": "d1ac04f6db92f58f0b3f3bb6ac840bf090a48a7dcf76ce54305172fca3c58457"
+    },
+    {
+      "name": "admin.orderStatistics",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "b449a511999aeadac1b547d62cd980b7884ce6d3dcac18b57812e5d1be07b608",
+      "candidateHash": "b449a511999aeadac1b547d62cd980b7884ce6d3dcac18b57812e5d1be07b608"
+    },
+    {
+      "name": "admin.orderStatistics",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "64c51b2e6f41f4b383db2747fae0e38ae8233c68a7e0e3d45b7f63342314d595",
+      "candidateHash": "64c51b2e6f41f4b383db2747fae0e38ae8233c68a7e0e3d45b7f63342314d595"
+    },
+    {
+      "name": "analytics.getDashboard",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "947bbe046049594c4d8e6df0fe9a99a6d5bded4f0b2205695b00f83a3c762d10",
+      "candidateHash": "947bbe046049594c4d8e6df0fe9a99a6d5bded4f0b2205695b00f83a3c762d10"
+    },
+    {
+      "name": "analytics.getDashboard",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "6b05acddae6ec0bb370a2766f42722d25620da77a3df550ef15a3ae5b933db8a",
+      "candidateHash": "6b05acddae6ec0bb370a2766f42722d25620da77a3df550ef15a3ae5b933db8a"
+    },
+    {
+      "name": "analytics.getDashboard",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "bdadde2ec8c94246c2c31fd801f5c73de1bf782c58a86bc2d905bf9f7214d2e0",
+      "candidateHash": "bdadde2ec8c94246c2c31fd801f5c73de1bf782c58a86bc2d905bf9f7214d2e0"
+    },
+    {
+      "name": "analytics.getDailyStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "fee6c44b37b4e2934218329ca4b43f47bb47d1eda7942a9557638bdc38adc69d",
+      "candidateHash": "fee6c44b37b4e2934218329ca4b43f47bb47d1eda7942a9557638bdc38adc69d"
+    },
+    {
+      "name": "analytics.getSummary",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "825dea887dffc595ccd97d2b99aef09ebc7cc94be17c67ef06d75bbb4191b154",
+      "candidateHash": "825dea887dffc595ccd97d2b99aef09ebc7cc94be17c67ef06d75bbb4191b154"
+    },
+    {
+      "name": "analytics.getDailyStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "21a601ab643b524c963cf953bd95858ac8ba4ca8e000f15d128a3d252f5a76c5",
+      "candidateHash": "21a601ab643b524c963cf953bd95858ac8ba4ca8e000f15d128a3d252f5a76c5"
+    },
+    {
+      "name": "analytics.getSummary",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "c5950771cec2696a3d64e38c085827144d7caa2002bb9cf9a40e5366e8c6425c",
+      "candidateHash": "c5950771cec2696a3d64e38c085827144d7caa2002bb9cf9a40e5366e8c6425c"
+    },
+    {
+      "name": "analytics.getDailyStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "7d46f28b8007088c904e4005700d50c4dd01dee4911eb9f314c19f50f790ebb7",
+      "candidateHash": "7d46f28b8007088c904e4005700d50c4dd01dee4911eb9f314c19f50f790ebb7"
+    },
+    {
+      "name": "analytics.getSummary",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "977a6f3f42afad19ff2194136ecc94e39971c9b6044d1d59ece7a38cda73fb27",
+      "candidateHash": "977a6f3f42afad19ff2194136ecc94e39971c9b6044d1d59ece7a38cda73fb27"
+    },
+    {
+      "name": "analytics.getDailyStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "62a848284e8fe938eb746780fd02e7a2b7706b28526012b5b6ba6cf6d86111c3",
+      "candidateHash": "62a848284e8fe938eb746780fd02e7a2b7706b28526012b5b6ba6cf6d86111c3"
+    },
+    {
+      "name": "analytics.getSummary",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "f3965be9bf3877c82dfcb5bf3bbabd6198eb282b8513172cea93d6a9a013be98",
+      "candidateHash": "f3965be9bf3877c82dfcb5bf3bbabd6198eb282b8513172cea93d6a9a013be98"
+    },
+    {
+      "name": "analytics.getDailyStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "c839bd5dba81e11a4914a0e1f31ef0eb2dd07bd18f3ee72e2fd3d49305803c6c",
+      "candidateHash": "c839bd5dba81e11a4914a0e1f31ef0eb2dd07bd18f3ee72e2fd3d49305803c6c"
+    },
+    {
+      "name": "analytics.getSummary",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "0192f86bbe7bf0cd482dc77b3fa75ac676464a1d779e187f26c887a6e5964f9b",
+      "candidateHash": "0192f86bbe7bf0cd482dc77b3fa75ac676464a1d779e187f26c887a6e5964f9b"
+    },
+    {
+      "name": "analytics.getSearchKeywords",
+      "pass": true,
+      "comparison": "SQL-verified values and top ranks; tied boundary keywords may differ (baseline has no secondary ORDER BY)",
+      "referenceHash": "21fe877520343536963a5e0b34e89d396b1768b4b6b280c1ba0121178867bf16",
+      "candidateHash": "8f73d9e7a74847696c5e75f3bff35365f6f2efd387ec7d0ea05541ca2954b8ef"
+    },
+    {
+      "name": "analytics.getCountryStats",
+      "pass": true,
+      "comparison": "exact normalized response",
+      "referenceHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "candidateHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ]
+}
