@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-02",
+  "bundleId": "net.opamall.app",
+  "version": "1.0.0",
+  "build": "3",
+  "simulatorBuild": "3",
+  "baseGitCommit": "81afd3746560c83f6374b652bc0b048bdeefb909",
+  "sourceSha256": {
+    "apps/customer/App.tsx": "0703026fe3c864afdff0ab2e434764b6304b5cb1979f4222dc18df2d7098555a",
+    "apps/customer/src/catalog.ts": "a06378d8adfa4731543089d03fe9f4fa4f1383ab5aa4941f4e237ee5a395b04e",
+    "apps/customer/package.json": "fa2ce87b8ee0d01b7f6ef3d1d8eb7c67cfaccc33e5d6f25a76d0c4a8b39400c5",
+    "apps/customer/package-lock.json": "62cc0e1874711eecc14f4746fe5f8ae079a6bca676deccb8861fa7326b80e9b7",
+    "apps/customer/app.json": "b8683be109eccfe174aad3dab09889231abac5a0939d31a2a96ef964bb424301",
+    "apps/customer/ios/OPAmall/Info.plist": "6dacdf23c2ebe03a1e5af1dd52aeba01fc7b7a9dee87427177e3f0f273aa4c3f",
+    "apps/customer/ios/OPAmall.xcodeproj/project.pbxproj": "295e91ed64681b8390bb3bbf12b46471b985449b65ec65ae77b49dc05185e794",
+    "apps/customer/index.js": "bd5900c3419fa39727c350ce6192b2ea699a37078d2432094cc84665d5069f06",
+    "apps/customer/src/SampleArt.tsx": "ef0256e17c7da7c8da81d33fc6d20346ee413c04395b30dacc640e9f251d7727",
+    "apps/customer/src/SampleCart.tsx": "4dc0f67869e6fcd47bcf61a52734f83a2a7b19ee5fbaf256588631e5e48d2c6b"
+  },
+  "archiveJsSha256": "586ccf28671881169036d42789390e805400c1d9995adc695dfad43b825342be",
+  "simulatorJsSha256": "a6fbc9ede74ee65c5f4512f389f72a8b662ad86d7874a0a6cfad6b60cb05cbea",
+  "ipaSha256": "8a9e0366d8000212b9c2eb2e945701a014cda019c16645a501354c8aa4ae46ca",
+  "containsRelativeLogout": true,
+  "containsPrivacy1": true,
+  "testflightBuildId": "13feabf6-ba0e-4d11-b4c3-942e356acee7",
+  "sourceChangedAfterBuild": false,
+  "sourceMtimeBeforeArchiveBundle": true
+}

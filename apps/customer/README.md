@@ -1,5 +1,7 @@
 # OPAmall native
 
+2026-12-02 build 3: iOS 앱에서 비회원·test1·일반회원 로그인/로그아웃 전환을 직접 검증했습니다. 로그아웃 복귀 URL과 개인정보처리방침 링크를 수정했습니다. TestFlight 내부 테스트 가능 상태이며 App Store 심사 초안만 저장했습니다. 현재 결과와 남은 제출 항목은 [RELEASE-2026-12-02.md](RELEASE-2026-12-02.md)를 참고하세요.
+
 2026-11-30 build 2: 비회원·데모 회원용 화장품 샘플 10개, 일반 회원 기존 상품, 서버 세션 기준 계정 전환. 배포·검증·심사 공개 사항은 [SAMPLE-CATALOG.md](SAMPLE-CATALOG.md)를 참고하세요. 아래 build 1 기록은 이전 릴리스 기록입니다.
 
 OPAmall 전용 React Native / Expo 앱. AMEYOKO의 Expo 54 기반 구조를 참고하되 독립 앱 식별자 `net.opamall.app`과 파랑 UI를 사용합니다.
@@ -19,13 +21,13 @@ OPAmall 전용 React Native / Expo 앱. AMEYOKO의 Expo 54 기반 구조를 참�
 Node 20+, JDK 17, Android SDK 36, Xcode/CocoaPods.
 
 ```sh
-npm install
+npm ci
 npm run typecheck
 npm run android
 npm run ios
 ```
 
-개발 환경의 node_modules는 같은 Expo 버전이 설치된 쇼핑몰 프로젝트에 연결되어 있습니다. 다른 컴퓨터에서는 npm install로 독립 설치하세요.
+build 2부터 독립 lockfile을 사용합니다. 이 앱 폴더에서 `npm ci`로 설치하며, 다른 프로젝트의 node_modules나 이전 연결형 lockfile을 복원하지 마세요.
 
 ```sh
 cd android

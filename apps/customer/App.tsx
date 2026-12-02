@@ -579,13 +579,13 @@ function AppContent() {
               },
               {
                 icon: "document-text-outline",
-                label: "ご利用規約",
+                label: "特定商取引法に基づく表記",
                 url: "/bbs/content.php?co_id=provision",
               },
               {
                 icon: "shield-checkmark-outline",
                 label: "プライバシーポリシー",
-                url: "/bbs/content.php?co_id=privacy",
+                url: "/bbs/content.php?co_id=Privacy1",
               },
             ] as { icon: IconName; label: string; url: string }[]
           ).map((row) => (

@@ -9,7 +9,7 @@
     "scheme": "opamall",
     "android": {
       "package": "net.opamall.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#1664EA"
@@ -23,7 +23,7 @@
     },
     "ios": {
       "bundleIdentifier": "net.opamall.app",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false

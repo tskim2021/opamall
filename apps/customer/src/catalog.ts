@@ -11,7 +11,8 @@ export type Catalog = {
 export const SITE = 'https://opamall.net';
 export const BRIDGE = `${SITE}/native-app/catalog-bridge.php`;
 export const LOGIN = '/bbs/login.php?url=' + encodeURIComponent(`${BRIDGE}?request=login`);
-export const LOGOUT = '/bbs/logout.php?url=' + encodeURIComponent(`${BRIDGE}?request=login`);
+// Gnuboard rejects absolute logout destinations, including its own origin.
+export const LOGOUT = '/bbs/logout.php?url=' + encodeURIComponent('/native-app/catalog-bridge.php?request=login');
 
 // Never accept account identity from URL parameters or third-party checkout pages.
 export function readCatalogMessage(url: string, data: string, request: string): Catalog | null {

@@ -1,12 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readCatalogMessage, BRIDGE } from '../src/catalog.ts';
+import { readCatalogMessage, BRIDGE, LOGOUT, SITE } from '../src/catalog.ts';
 const catalog = {
   version: 2, currency: 'JPY', mode: 'sample', authenticated: false, scope: 'a'.repeat(64),
   categories: [{ id: 's1', name: 'Skincare' }],
   products: Array.from({ length: 10 }, (_, i) => ({ id: `sample-${i}`, name: `Sample ${i}`, description: 'Sample only', image: '', category: 's1', price: 100, rating: 0, reviews: 0, sample: true })),
 };
 const data = (c = catalog, request = '4') => JSON.stringify({ type: 'opamall.catalog', request, catalog: c });
+test('logout returns through a relative bridge URL accepted by Gnuboard', () => {
+  const endpoint = new URL(LOGOUT, SITE);
+  assert.equal(endpoint.pathname, '/bbs/logout.php');
+  const destination = endpoint.searchParams.get('url');
+  assert.equal(destination, '/native-app/catalog-bridge.php?request=login');
+  assert.equal(new URL(destination, SITE).origin, SITE);
+  assert.equal(/^(?:https?:)?\/\//i.test(destination), false);
+});
 test('authenticated bridge delivers guest and demo samples', () => {
   assert.equal(readCatalogMessage(`${BRIDGE}?request=4`, data(), '4')?.products.length, 10);
   assert.equal(readCatalogMessage(`${BRIDGE}?request=4`, data({ ...catalog, authenticated: true }), '4')?.mode, 'sample');
